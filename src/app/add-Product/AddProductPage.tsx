@@ -12,7 +12,7 @@ export default function AddProductPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await fetch("/api/products", {
+    await fetch("api/products", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -22,7 +22,6 @@ export default function AddProductPage() {
         review: form.review,
       }),
     });
-    alert("✅ Product added successfully!");
     setForm({ name: "", description: "", quantity: "", review: "" });
   };
 

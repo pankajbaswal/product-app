@@ -1,8 +1,17 @@
 import mongoose from "mongoose";
 
 const connectDB = async () => {
-    console.log(process.env.MONGODB_URI);
-    return mongoose.connect(process.env.MONGODB_URI as string);
-}
+  try {
+    if (mongoose.connection.readyState >= 1) {
+      return;
+    }
+
+    await mongoose.connect(process.env.MONGODB_URI as string);
+    console.log("MongoDB connected");
+  } catch (error) {
+    console.error("MongoDB connection error:", error);
+    throw error;
+  }
+};
 
 export default connectDB;
